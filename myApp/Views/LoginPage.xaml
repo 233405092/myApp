@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="myApp.Views.MainPage">
+
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="25" VerticalOptions="Center" BackgroundColor="Transparent">
+
+            <!-- Logo -->
+            <Image Source="resim.png" HeightRequest="120" HorizontalOptions="Center"  />
+
+            <!-- Başlık -->
+            <Label Text="Hesabınıza Giriş Yapın"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" 
+                   TextColor="Red"/>
+
+            <!-- Kullanıcı Adı -->
+            <Frame CornerRadius="15" BackgroundColor="White" Padding="10" HasShadow="True">
+                <Entry x:Name="usernameEntry"
+                       Placeholder="Kullanıcı Adı"
+                       FontSize="16"
+                       BackgroundColor="Transparent"
+                       TextColor="Black"/>
+            </Frame>
+
+            <!-- Şifre -->
+            <Frame CornerRadius="15" BackgroundColor="White" Padding="10" HasShadow="True">
+                <Entry x:Name="passwordEntry"
+                       Placeholder="Şifre"
+                       FontSize="16"
+                       IsPassword="True"
+                       BackgroundColor="Transparent"
+                       TextColor="Black"
+                       Keyboard="Numeric"/>
+            </Frame>
+
+            <!-- Giriş Butonu   -->
+            <Button Text="Giriş Yap"
+                    BackgroundColor="#0078D7"
+                    TextColor="White"
+                    CornerRadius="20"
+                    FontSize="18"
+                    HeightRequest="50"
+                    Clicked="OnLoginClicked" />
+
+            <!-- Şifremi Unuttum ve Kayıt Ol  -->
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                <Button Text="Şifremi Unuttum" BackgroundColor="Transparent" TextColor="#0078D7" FontSize="14"/>
+               
+                <Button Text="Kayıt Ol" BackgroundColor="Transparent" TextColor="#0078D7" FontSize="14" Clicked="OnRegisterClicked"/>
+            </HorizontalStackLayout>
+
+            <!-- Hata Mesajı -->
+            <Label x:Name="messageLabel" TextColor="Red" HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
